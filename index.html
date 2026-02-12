@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(to bottom,#ffd1dc,#ff9eb5);
+    font-family:'Segoe UI', sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Lluvia de flores */
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+/* Carta */
+.card-container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:none;
+    animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translate(-50%,-60%);}
+    to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#e6005c;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#ff4d88;
+    color:white;
+}
+
+.no{
+    background:#444;
+    color:white;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:rise 4s linear forwards;
+}
+
+@keyframes rise{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-200px); opacity:0;}
+}
+
+/* Gatos */
+.cats{
+    font-size:60px;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card-container" id="card">
+    <div class="card">
+        <div style="font-size:50px;">💐</div>
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        <button class="yes" onclick="yesAction()">Sí 💖</button>
+        <button class="no" onclick="noAction()">No 😢</button>
+        <p id="message"></p>
+        <div class="cats" id="cats"></div>
+    </div>
+</div>
+
+<script>
+
+/* Lluvia de flores */
+function createFlower(){
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random()*100 + "vw";
+    flower.style.animationDuration = (Math.random()*3+2) + "s";
+    document.body.appendChild(flower);
+    setTimeout(()=>{flower.remove();},5000);
+}
+
+let flowerInterval = setInterval(createFlower,200);
+
+setTimeout(()=>{
+    clearInterval(flowerInterval);
+    document.getElementById("card").style.display="block";
+},4000);
+
+/* Acción botón No */
+const phrases = [
+"¿Por qué no? 🥺",
+"Prometo que será divertido 💕",
+"Habrá flores y chocolate 🍫",
+"Piensa en lo lindo que sería 💖",
+"Di que sí… no seas así 😅"
+];
+
+let phraseIndex=0;
+
+function noAction(){
+    document.getElementById("message").innerText = phrases[phraseIndex];
+    phraseIndex = (phraseIndex+1) % phrases.length;
+}
+
+/* Acción botón Sí */
+function yesAction(){
+    document.getElementById("message").innerText="¡Sabía que dirías que sí! ❤️";
+    document.getElementById("cats").innerHTML="🐱💞🐱";
+    
+    for(let i=0;i<30;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="0px";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove();},4000);
+    }
+}
+</script>
+
+</body>
+</html>
